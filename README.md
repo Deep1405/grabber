@@ -34,7 +34,7 @@ Grabber is a free, MIT-licensed, self-hostable web app. It scans a single public
 - **Filter, search and select.** Filter chips for All / Images / Video / Audio / Documents / Archives / Subtitles / Data, filename search, “Select visible”, “Clear selection”. Selection survives filtering and searching, and the download button always counts hidden selected files too. Nothing starts selected.
 - **Preview on demand.** Images, audio and video can be opened in an accessible dialog with native controls — never autoplay, never loaded until you ask.
 - **One streamed ZIP.** Files are fetched one at a time into bounded temporary storage, then streamed to the browser with `archiver` (store mode, no compression). The server never holds the whole archive in memory. Filenames are sanitized for Windows/macOS/Linux; duplicates become `photo-2.jpg`, `photo-3.jpg`, etc. Failed or truncated files are excluded and listed in `download-report.txt`; if every selected file fails, you get a clear error instead of an empty ZIP.
-- **Honest status.** “Scanning page…”, “Preparing download…”, real completed/total counts, and “Download started” — never fake percentages.
+- **Honest status.** “Scanning page…”, “Preparing download…”, real completed/total counts, and “Download started” — never fake percentages. When a scanned page yields images or other files but no direct audio/video, the results explain that media loaded by JavaScript or inside an embedded player is not listed (Grabber does not run scripts or extract streaming playlists).
 
 ## Screenshots
 
@@ -47,7 +47,7 @@ Captured from the built app running against the bundled fixture site (see [Testi
 | ![Full-page desktop view of the 12-file results](docs/ui-desktop-full.png) | ![Grabber download started status on mobile](docs/ui-mobile-360-download-started.png) |
 | — | ![Grabber empty state with no direct file links message on mobile](docs/ui-mobile-360-empty.png) |
 
-More screenshots in [`docs/`](./docs): idle, error, preparing, expired scan, and the bottom of a long result list above the sticky bar.
+More screenshots in [`docs/`](./docs): idle, error, preparing, expired scan, the bottom of a long result list above the sticky bar, and the “no direct video or audio” hint shown on player pages.
 
 ## Requirements
 
@@ -270,6 +270,7 @@ Run in the environment where this project was built (Android/Termux-like Linux, 
   - last result sits fully above the sticky bar at the bottom of a long mobile list;
   - responsive variants default to `800 px wide — default` and choosing `300 px wide` downloads the 300 px file's bytes;
   - slow download shows “Preparing download…” with real “x of 1 checked” counts (no percentages) and Cancel returns to idle;
+  - an image-only page shows the “No direct video or audio files were found in this page’s HTML…” hint, while pages with direct video/audio do not; verified on a real streaming page that lists only site images/posters (34 images, Video 0) and shows the hint;
   - desktop thumbnails load, “Select visible” selects all 5 visible images, “Clear selection” clears them, and a keyboard-only scan/select flow works;
   - zero console errors and zero unexpected failed requests.
 - **Scan expiry in the browser:** with a 60-second test TTL, the expired banner appeared, the URL stayed filled in, the download button was disabled, the server answered `410 scan_expired` for the expired item, and “Scan again” started a fresh scan with the same URL and no stale selection.

@@ -237,6 +237,15 @@ export default function App() {
     return hidden;
   }, [selected, visibleItems]);
 
+  // Pages that yield images or other files but no direct audio/video are often
+  // player pages; explain that limit where the user is looking for video.
+  const showMediaHint = Boolean(
+    scan &&
+      !scan.direct &&
+      scan.items.length > 0 &&
+      !scan.items.some((item) => item.category === 'video' || item.category === 'audio'),
+  );
+
   function toggleItem(id: string) {
     setSelected((previous) => {
       const next = new Set(previous);
@@ -681,6 +690,17 @@ export default function App() {
                   <Icon name="info" size={16} />
                   This page listed more files than the scan limit of {scan.limits.maxItems}. Only the
                   first {scan.items.length} are shown.
+                </p>
+              )}
+
+              {showMediaHint && (
+                <p className="media-hint">
+                  <Icon name="info" size={16} />
+                  <span>
+                    No direct video or audio files were found in this page’s HTML. Media loaded by
+                    JavaScript or played inside an embedded player is not listed — Grabber does not
+                    run scripts or extract streaming playlists.
+                  </span>
                 </p>
               )}
 

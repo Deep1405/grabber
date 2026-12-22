@@ -615,6 +615,24 @@ main {
   margin-top: 2px;
 }
 
+.media-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--brand-soft);
+  border: 1px solid #bfe0d9;
+  color: #0b4a45;
+  font-size: 0.86rem;
+}
+
+.media-hint svg {
+  flex: none;
+  margin-top: 2px;
+}
+
 .toolbar {
   display: flex;
   flex-direction: column;
