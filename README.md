@@ -4,6 +4,8 @@
 
 Grabber is a free, MIT-licensed, self-hostable web app. It scans a single public webpage (or a direct file link) for downloadable files, lets you choose items across categories, and streams the selected files to your browser as a single ZIP — plus individual downloads and in-browser previews. No accounts, no API keys, no database, no CORS proxies, no headless browser, no ads, no analytics, no tracking.
 
+**Live demo:** <https://grabber.serveousercontent.com> — temporary, served from the author's device while it is online. The first visit shows Serveo's free-tunnel notice; click **Continue to Site** once and your browser remembers it.
+
 ---
 
 ## Contents
@@ -274,6 +276,7 @@ Run in the environment where this project was built (Android/Termux-like Linux, 
   - desktop thumbnails load, “Select visible” selects all 5 visible images, “Clear selection” clears them, and a keyboard-only scan/select flow works;
   - zero console errors and zero unexpected failed requests.
 - **Scan expiry in the browser:** with a 60-second test TTL, the expired banner appeared, the URL stayed filled in, the download button was disabled, the server answered `410 scan_expired` for the expired item, and “Scan again” started a fresh scan with the same URL and no stale selection.
+- **Named tunnel:** verified `https://grabber.serveousercontent.com` in headless Chromium with a fresh profile — Serveo's one-time “Continue to Site” notice, then the app title, a real scan of `https://example.com/` through the tunnel, and zero console errors or failed requests.
 
 **Not run in this environment:**
 
