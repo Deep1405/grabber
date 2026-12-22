@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Responsive image test</title></head>
+<body>
+  <img src="files/photo-300.jpg" srcset="files/photo-300.jpg 300w, files/photo.jpg 800w" alt="Responsive photo">
+  <picture>
+    <source srcset="files/lazy.jpg 400w, files/photo.jpg 800w">
+    <img src="files/lazy.jpg" alt="Picture element">
+  </picture>
+</body>
+</html>

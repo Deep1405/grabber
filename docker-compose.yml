@@ -1,0 +1,15 @@
+services:
+  grabber:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      # Adjust limits here if needed; see .env.example for every option.
+      FILE_MAX_BYTES: 209715200
+      BATCH_MAX_BYTES: 1073741824
+      TEMP_MAX_BYTES: 2147483648
+    tmpfs:
+      - /tmp:size=3g
+    restart: unless-stopped

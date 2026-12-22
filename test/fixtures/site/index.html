@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Grabber demo page</title>
+  <meta property="og:image" content="files/dup-b/photo.jpg">
+  <link rel="preload" as="image" href="files/lazy.jpg">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/about.html">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="https://example.org/">Elsewhere</a>
+    </nav>
+  </header>
+  <main>
+    <h1 id="gallery">Demo downloads</h1>
+    <picture>
+      <source srcset="files/photo-300.jpg 300w, files/photo.jpg 800w" type="image/jpeg">
+      <img src="files/photo.jpg" alt="Mountain lake">
+    </picture>
+    <img src="files/photo.jpg" alt="Same image again">
+    <img data-src="files/lazy.jpg" alt="Lazy loaded image" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+    <video controls poster="files/poster.jpg" preload="none">
+      <source src="files/clip.mp4" type="video/mp4">
+      <track kind="captions" src="files/captions.vtt" srclang="en" label="English">
+    </video>
+    <audio controls src="files/tone.mp3"></audio>
+    <ul>
+      <li><a href="files/report.pdf">Annual report (PDF)</a></li>
+      <li><a href="files/archive.zip">Photo archive (ZIP)</a></li>
+      <li><a href="files/data.csv">Measurements (CSV)</a></li>
+      <li><a href="files/dup-a/photo.jpg" download="sunset.jpg">Download sunset photo</a></li>
+      <li><a href="files/subtitles.srt">Subtitles (SRT)</a></li>
+      <li><a href="/about.html">About this demo</a></li>
+      <li><a href="https://example.org/">External site</a></li>
+    </ul>
+    <iframe src="https://example.org/embed/player" title="Embedded player"></iframe>
+  </main>
+</body>
+</html>
